@@ -1,0 +1,23 @@
+[Unit]
+Description=Stop Motion backend (FastAPI + ffmpeg)
+After=network-online.target
+
+[Container]
+Image=localhost/stop-motion-backend:latest
+ContainerName=backend
+Network=stop-motion.network
+
+# Named volume for session data persistence
+Volume=stop-motion-data.volume:/data/sessions
+
+Environment=SESSION_TTL_HOURS=24
+Environment=MAX_UPLOAD_MB=50
+Environment=DATA_DIR=/data/sessions
+# Lock down CORS to your frontend origin in production, e.g.:
+# Environment=CORS_ORIGIN=http://homelab.local:8080
+
+[Service]
+Restart=on-failure
+
+[Install]
+WantedBy=default.target

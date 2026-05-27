@@ -1,0 +1,26 @@
+services:
+  backend:
+    build:
+      context: ./backend
+      dockerfile: Containerfile
+    container_name: backend
+    volumes:
+      - session-data:/data/sessions
+    environment:
+      SESSION_TTL_HOURS: "24"
+      MAX_UPLOAD_MB: "50"
+      CORS_ORIGIN: "*"
+    ports:
+      - "8000:8000"
+
+  frontend:
+    build:
+      context: ./frontend
+      dockerfile: Containerfile
+    ports:
+      - "8081:80"
+    depends_on:
+      - backend
+
+volumes:
+  session-data:

@@ -1,0 +1,17 @@
+[Unit]
+Description=Stop Motion frontend (nginx + React SPA)
+After=stop-motion-backend.service
+
+[Container]
+Image=localhost/stop-motion-frontend:latest
+ContainerName=frontend
+Network=stop-motion.network
+
+# nginx resolves "backend" via the ContainerName set above
+PublishPort=8080:80
+
+[Service]
+Restart=on-failure
+
+[Install]
+WantedBy=default.target
