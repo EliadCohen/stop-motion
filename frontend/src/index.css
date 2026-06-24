@@ -468,6 +468,45 @@ button:disabled {
 .progress-label.done { color: var(--success); }
 .progress-label.error { color: var(--danger); }
 
+/* Responsive: tablet / mobile — stack panels and let the page scroll */
+@media (max-width: 900px) {
+  body { overflow: auto; height: auto; }
+
+  #root { height: auto; min-height: 100vh; }
+
+  .main {
+    display: flex;
+    flex-direction: column;
+    overflow: visible;
+    flex: none;
+  }
+
+  .left-panel {
+    border-right: none;
+    border-bottom: 1px solid var(--border);
+    overflow: visible;
+  }
+
+  .frame-list-container { overflow-y: visible; }
+
+  .right-panel {
+    overflow: visible;
+    padding: 12px;
+  }
+
+  /* Give the live preview a usable fixed height instead of flexing to fill */
+  .preview-panel {
+    flex: none;
+    height: 50vh;
+    min-height: 280px;
+  }
+
+  /* Let export fields wrap so they don't get squeezed off-screen */
+  .export-fields {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
 /* Scrollbar */
 ::-webkit-scrollbar { width: 6px; }
 ::-webkit-scrollbar-track { background: transparent; }
